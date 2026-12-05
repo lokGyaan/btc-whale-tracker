@@ -1,68 +1,83 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>BTC Whale Tracker</title>
-  <style>
-    body {
-      background-color: #0d1117;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 30px;
-    }
+    <title>BTC Whale Tracker</title>
 
-    h1 {
-      color: #f7931a;
-    }
+    <style>
+        body {
+            background-color: #0d1117;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
 
-    .card {
-      background: #161b22;
-      padding: 20px;
-      margin: 20px auto;
-      border-radius: 10px;
-      max-width: 600px;
-    }
-  </style>
+        h1 {
+            color: #f7931a;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+
+        .price {
+            font-size: 40px;
+            font-weight: bold;
+            color: #f7931a;
+        }
+    </style>
 </head>
+
 <body>
 
-  <h1>🚀 BTC Whale Tracker</h1>
-<div class="card">
-    <h2>BTC Price</h2>
-    <p id="btc-price">Loading...</p>
-</div>
-div class="card">
-    <h2>⟠ ETH Price</h2>
-    <p id="eth-price">Loading...</p>
-</div>
-<script>
-async function getBTCPrice() {
-    const response = await fetch(
-      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
-    );
+    <h1>🚀 BTC Whale Tracker</h1>
 
-    const data = await response.json();
+    <div class="card">
+        <h2>₿ BTC Price</h2>
+        <p id="btc-price" class="price">Loading...</p>
+    </div>
 
-    document.getElementById("btc-price").innerHTML =
-      "$" + data.bitcoin.usd;
-}
+    <div class="card">
+        <h2>⟠ ETH Price</h2>
+        <p id="eth-price" class="price">Loading...</p>
+    </div>
 
-getBTCPrice();
-</script>
-  <div class="card">
-    <h2>Dormant Wallet Alerts</h2>
-    <p>No alerts available yet.</p>
-  </div>
+    <div class="card">
+        <h2>Dormant Wallet Alerts</h2>
+        <p>No alerts available yet.</p>
+    </div>
 
-  <div class="card">
-    <h2>Whale Movements</h2>
-    <p>Tracking will be added soon.</p>
-  </div>
+    <div class="card">
+        <h2>Whale Movements</h2>
+        <p>Tracking will be added soon.</p>
+    </div>
 
-  <div class="card">
-    <h2>Satoshi-Era Activity</h2>
-    <p>Monitoring early Bitcoin wallets.</p>
-  </div>
+    <div class="card">
+        <h2>Satoshi-Era Activity</h2>
+        <p>Monitoring early Bitcoin wallets.</p>
+    </div>
+
+    <script>
+        async function getPrices() {
+            const response = await fetch(
+                "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
+            );
+
+            const data = await response.json();
+
+            document.getElementById("btc-price").innerHTML =
+                "$" + data.bitcoin.usd;
+
+            document.getElementById("eth-price").innerHTML =
+                "$" + data.ethereum.usd;
+        }
+
+        getPrices();
+    </script>
 
 </body>
 </html>
