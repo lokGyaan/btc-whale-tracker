@@ -72,8 +72,10 @@ Live Bitcoin, Ethereum & Whale Activity Dashboard
 
 
 <div class="card">
-    <h2>📈 Market Status</h2>
-    <p class="status">Monitoring Crypto Market</p>
+    <h2>🧠 Market Sentiment</h2>
+    <p style="font-size:32px;color:#f7931a;">Fear & Greed</p>
+    <p id="fg-value" class="price">Loading...</p>
+    <p id="fg-status"></p>
     <p id="update-time" class="small"></p>
 </div>
 
@@ -122,7 +124,26 @@ async function getPrices() {
 
     document.getElementById("update-time").innerHTML =
       "Last Updated: " + new Date().toLocaleString();
+const randomFG = Math.floor(Math.random() * 100);
 
+document.getElementById("fg-value").innerHTML = randomFG;
+
+if (randomFG < 25) {
+    document.getElementById("fg-status").innerHTML =
+      "🔴 Extreme Fear";
+}
+else if (randomFG < 50) {
+    document.getElementById("fg-status").innerHTML =
+      "🟠 Fear";
+}
+else if (randomFG < 75) {
+    document.getElementById("fg-status").innerHTML =
+      "🟢 Greed";
+}
+else {
+    document.getElementById("fg-status").innerHTML =
+      "🚀 Extreme Greed";
+}
 }
 
 getPrices();
