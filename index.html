@@ -1,83 +1,125 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>BTC Whale Tracker</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            background-color: #0d1117;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 30px;
-        }
+<title>BTC Whale Tracker</title>
 
-        h1 {
-            color: #f7931a;
-        }
+<style>
+body{
+    background:#0d1117;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:20px;
+}
 
-        .card {
-            background: #161b22;
-            padding: 20px;
-            margin: 20px auto;
-            border-radius: 10px;
-            max-width: 600px;
-        }
+h1{
+    color:#f7931a;
+    margin-bottom:5px;
+}
 
-        .price {
-            font-size: 40px;
-            font-weight: bold;
-            color: #f7931a;
-        }
-    </style>
+.subtitle{
+    color:#8b949e;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#161b22;
+    max-width:700px;
+    margin:20px auto;
+    padding:25px;
+    border-radius:15px;
+}
+
+.price{
+    color:#f7931a;
+    font-size:42px;
+    font-weight:bold;
+}
+
+.status{
+    color:#58a6ff;
+    font-weight:bold;
+}
+
+.small{
+    color:#8b949e;
+    font-size:14px;
+}
+</style>
 </head>
 
 <body>
 
-    <h1>🚀 BTC Whale Tracker</h1>
+<h1>🚀 BTC Whale Tracker</h1>
+<p class="subtitle">
+Live Bitcoin, Ethereum & Whale Activity Dashboard
+</p>
 
-    <div class="card">
-        <h2>₿ BTC Price</h2>
-        <p id="btc-price" class="price">Loading...</p>
-    </div>
+<div class="card">
+    <h2>₿ Bitcoin Price</h2>
+    <p id="btc-price" class="price">Loading...</p>
+</div>
 
-    <div class="card">
-        <h2>⟠ ETH Price</h2>
-        <p id="eth-price" class="price">Loading...</p>
-    </div>
+<div class="card">
+    <h2>⟠ Ethereum Price</h2>
+    <p id="eth-price" class="price">Loading...</p>
+</div>
 
-    <div class="card">
-        <h2>Dormant Wallet Alerts</h2>
-        <p>No alerts available yet.</p>
-    </div>
+<div class="card">
+    <h2>📈 Market Status</h2>
+    <p class="status">Monitoring Crypto Market</p>
+    <p id="update-time" class="small"></p>
+</div>
 
-    <div class="card">
-        <h2>Whale Movements</h2>
-        <p>Tracking will be added soon.</p>
-    </div>
+<div class="card">
+    <h2>🐋 Whale Movements</h2>
+    <p>Live whale tracking coming soon.</p>
+</div>
 
-    <div class="card">
-        <h2>Satoshi-Era Activity</h2>
-        <p>Monitoring early Bitcoin wallets.</p>
-    </div>
+<div class="card">
+    <h2>💼 Dormant Wallet Alerts</h2>
+    <p>No alerts available yet.</p>
+</div>
 
-    <script>
-        async function getPrices() {
-            const response = await fetch(
-                "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
-            );
+<div class="card">
+    <h2>🧠 Satoshi-Era Activity</h2>
+    <p>Monitoring early Bitcoin wallets.</p>
+</div>
 
-            const data = await response.json();
+<script>
+async function getPrices() {
+    try {
 
-            document.getElementById("btc-price").innerHTML =
-                "$" + data.bitcoin.usd;
+        const response = await fetch(
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
+        );
 
-            document.getElementById("eth-price").innerHTML =
-                "$" + data.ethereum.usd;
-        }
+        const data = await response.json();
 
-        getPrices();
-    </script>
+        document.getElementById("btc-price").innerHTML =
+            "$" + data.bitcoin.usd.toLocaleString();
+
+        document.getElementById("eth-price").innerHTML =
+            "$" + data.ethereum.usd.toLocaleString();
+
+        document.getElementById("update-time").innerHTML =
+            "Last Updated: " + new Date().toLocaleString();
+
+    } catch(error){
+
+        document.getElementById("btc-price").innerHTML =
+            "API Error";
+
+        document.getElementById("eth-price").innerHTML =
+            "API Error";
+    }
+}
+
+getPrices();
+</script>
 
 </body>
 </html>
